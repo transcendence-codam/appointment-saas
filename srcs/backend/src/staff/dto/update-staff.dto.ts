@@ -1,5 +1,4 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { trimToNull } from './create-staff.dto.js';
 import {
   IsInt,
   IsNotEmpty,
@@ -11,13 +10,13 @@ import {
   ValidateIf,
 } from 'class-validator';
 import { Transform } from 'class-transformer';
-
-const whenProvided = (_: unknown, value: unknown) => value !== undefined;
+import { trim, trimToNull } from '../../common/transformers/trim.transformers.js';
+import { whenProvided } from '../../common/validators/when-provided.js';
 
 export class UpdateStaffDto {
   @ApiPropertyOptional({ example: 'John Doe', maxLength: 100 })
   @ValidateIf(whenProvided)
-  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @Transform(trim)
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
