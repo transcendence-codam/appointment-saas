@@ -13,10 +13,11 @@ import {
   Min,
 } from 'class-validator';
 import { SLOT_STEP_MIN, MAX_DURATION_MIN, MAX_PRICE_CENTS } from '../services.constants.js';
+import { trim } from '../../common/transformers/trim.transformers.js';
 
 export class CreateServiceDto {
   @ApiProperty({ example: 'Haircut', maxLength: 100 })
-  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @Transform(trim)
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
