@@ -67,7 +67,7 @@ export class StaffService {
   }
 
   archive(tenantId: string, id: string) {
-    return this.setActive(tenantId, id, true);
+    return this.setActive(tenantId, id, false);
   }
 
   restore(tenantId: string, id: string) {

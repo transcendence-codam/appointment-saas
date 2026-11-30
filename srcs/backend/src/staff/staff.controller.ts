@@ -76,7 +76,7 @@ export class StaffController {
   @ApiOperation({ summary: 'Archive a staff member (is_active = false)' })
   @ApiOkResponse({ type: StaffResponseDto })
   @ApiNotFoundResponse()
-  archive(@TenantId() tenantId: string, @Param(':id', ParseUUIDPipe) id: string) {
+  archive(@TenantId() tenantId: string, @Param('id', ParseUUIDPipe) id: string) {
     return this.staff.archive(tenantId, id);
   }
 
