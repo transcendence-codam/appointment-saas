@@ -9,15 +9,11 @@ import {
   ApiParam,
   ApiTags,
 } from '@nestjs/swagger';
-import {
-  createAppoinmentSchema,
-  createAppointmentResponseSchema,
-  ErrorCode,
-  type CreateAppointmentInput,
-} from '@appointment-saas/shared';
+import { ErrorCode } from '@appointment-saas/shared';
 import { AppointmentService } from './appointment.service.js';
-import { apiErrorSchema, zodSchema } from '../common/swagger.js';
-import { ZodValidationPipe } from '../common/zod-validation.pipe.js';
+import { apiErrorSchema } from '../common/swagger.js';
+import { CreateAppointmentDto } from './dto/create-appointment.dto.js';
+import { CreateAppointmentResponseDto } from './dto/create-appointment-response.dto.js';
 
 @ApiTags()
 @Controller()
@@ -27,10 +23,10 @@ export class AppointmentController {
   @Post('public/:slug/bookings')
   @ApiOperation({ summary: 'Book an appointment as a client' })
   @ApiParam({ name: 'slug', description: 'Tenant slug', example: 'demo-salon' })
-  @ApiBody({ schema: zodSchema(createAppoinmentSchema) })
+  @ApiBody({ type: CreateAppointmentDto })
   @ApiCreatedResponse({
     description: 'Appointment booked',
-    schema: zodSchema(createAppointmentResponseSchema),
+    type: CreateAppointmentResponseDto,
   })
   @ApiNotFoundResponse({
     description: 'Tenant or service not found',
@@ -49,10 +45,7 @@ export class AppointmentController {
     description: 'Slot was booked by someone else at the same time',
     schema: apiErrorSchema(ErrorCode.SLOT_TAKEN),
   })
-  async create(
-    @Param('slug') slug: string,
-    @Body(new ZodValidationPipe(createAppoinmentSchema)) body: CreateAppointmentInput,
-  ) {
+  async create(@Param('slug') slug: string, @Body() body: CreateAppointmentDto) {
     return await this.appointmentService.bookAppointment(slug, body);
   }
 }
