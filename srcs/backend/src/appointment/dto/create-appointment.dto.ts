@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsDefined, IsRFC3339, IsUUID, ValidateNested } from 'class-validator';
+import { IsDefined, IsObject, IsRFC3339, IsUUID, ValidateNested } from 'class-validator';
 import type { CreateAppointmentInput } from '@appointment-saas/shared';
 import { ClientDto } from '../../client/dto/client.dto.js';
 
@@ -19,6 +19,7 @@ export class CreateAppointmentDto implements CreateAppointmentInput {
 
   @ApiProperty({ type: ClientDto })
   @IsDefined()
+  @IsObject()
   @ValidateNested()
   @Type(() => ClientDto)
   client!: ClientDto;

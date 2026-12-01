@@ -2,7 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import { IsEmail, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 import type { ClientInput } from '@appointment-saas/shared';
-import { trim } from '../../common/transformers/trim.transformers.js';
+import { trim, trimToNull } from '../../common/transformers/trim.transformers.js';
 
 export class ClientDto implements ClientInput {
   @ApiProperty({ example: 'Jane Doe', minLength: 1, maxLength: 255 })
@@ -21,7 +21,7 @@ export class ClientDto implements ClientInput {
 
   @ApiPropertyOptional({ example: '+31612345678', maxLength: 50 })
   @IsOptional()
-  @Transform(trim)
+  @Transform(trimToNull)
   @IsString()
   @MaxLength(50)
   phone?: string;
