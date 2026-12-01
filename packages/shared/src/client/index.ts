@@ -1,1 +1,1 @@
-export * from './client.schema.js';
+export * from './client.types.js';
