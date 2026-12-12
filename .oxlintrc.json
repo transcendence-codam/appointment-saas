@@ -47,6 +47,13 @@
       }
     },
     {
+      "files": ["srcs/frontend/src/components/ui/**"],
+      "plugins": ["react", "jsx-a11y"],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off"
+      }
+    },
+    {
       "files": ["**/*.spec.ts", "**/*.e2e-spec.ts"],
       "plugins": ["vitest"],
       "rules": {

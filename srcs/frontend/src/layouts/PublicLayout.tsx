@@ -1,6 +1,6 @@
 import { Outlet, useParams } from 'react-router';
 
-// public page to book appointments with business
+// wrapper for public booking pages
 export default function PublicLayout() {
   const { slug } = useParams();
 
