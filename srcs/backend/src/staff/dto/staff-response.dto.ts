@@ -1,4 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, PickType } from '@nestjs/swagger';
+import type { PublicStaff } from '@appointment-saas/shared';
 
 export class StaffResponseDto {
   @ApiProperty({ format: 'uuid' }) id!: string;
@@ -10,3 +11,7 @@ export class StaffResponseDto {
   @ApiProperty() isActive!: boolean;
   @ApiProperty() createdAt!: Date;
 }
+
+export class PublicStaffResponseDto
+  extends PickType(StaffResponseDto, ['id', 'displayName', 'jobTitle', 'photoUrl'] as const)
+  implements PublicStaff {}

@@ -15,6 +15,14 @@ const STAFF_SELECT = {
   createdAt: true,
 } as const;
 
+const STAFF_PUBLIC_SELECT = {
+  id: true,
+  displayName: true,
+  jobTitle: true,
+  bio: true,
+  photoUrl: true,
+} as const;
+
 @Injectable()
 export class StaffService {
   constructor(private readonly prisma: PrismaService) {}
@@ -24,6 +32,15 @@ export class StaffService {
       where: { tenantId, ...(includeArchived ? {} : { isActive: true }) },
       orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
       select: STAFF_SELECT,
+    });
+  }
+
+  // Public booking page: active staff of the business with this slug who perform the service
+  listPublicForService(slug: string, serviceId: string) {
+    return this.prisma.staff.findMany({
+      where: { tenant: { slug }, isActive: true, services: { some: { serviceId } } },
+      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+      select: STAFF_PUBLIC_SELECT,
     });
   }
 

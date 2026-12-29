@@ -1,5 +1,5 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus } from '@nestjs/common';
-import type { Response } from 'express';
+import type { FastifyReply } from 'fastify';
 import { isApiError, type ApiError } from '@appointment-saas/shared';
 
 // turns every HttpException into the shared ApiError shape
@@ -7,7 +7,7 @@ import { isApiError, type ApiError } from '@appointment-saas/shared';
 export class HttpExceptionFilter implements ExceptionFilter {
   catch(exception: HttpException, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
-    const response = ctx.getResponse<Response>();
+    const response = ctx.getResponse<FastifyReply>();
     const status = exception.getStatus();
     const payload = exception.getResponse();
 
@@ -19,6 +19,6 @@ export class HttpExceptionFilter implements ExceptionFilter {
           details: typeof payload === 'object' ? payload : undefined,
         };
 
-    response.status(status).json(body);
+    response.status(status).send(body);
   }
 }

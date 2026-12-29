@@ -43,7 +43,7 @@ export class AppointmentController {
   })
   @ApiConflictResponse({
     description: 'Slot was booked by someone else at the same time',
-    schema: apiErrorSchema(ErrorCode.SLOT_TAKEN),
+    schema: apiErrorSchema(ErrorCode.SLOT_UNAVAILABLE),
   })
   async create(@Param('slug') slug: string, @Body() body: CreateAppointmentDto) {
     return await this.appointmentService.bookAppointment(slug, body);

@@ -26,6 +26,15 @@ export class ServicesService {
     });
   }
 
+  // Public booking page: only active services of the business with this slug
+  listPublic(slug: string) {
+    return this.prisma.service.findMany({
+      where: { tenant: { slug }, isActive: true },
+      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+      select: { id: true, name: true, durationMin: true, priceCents: true },
+    });
+  }
+
   // Readable by id when archived (existing appointment still need to show their service)
   async findOne(tenantId: string, id: string) {
     const service = await this.prisma.service.findFirst({
