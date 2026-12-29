@@ -1,18 +1,13 @@
 import { Link, useParams } from 'react-router';
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item';
-import { useApi } from '@/lib/api';
+import { useServices } from '@/lib/publicApi';
 import { formatPrice } from '@/lib/format';
 import { BookingStep, ListStatus } from './BookingStep';
 import { bookingUrls } from './bookingUrls';
-import type { PublicService } from '@/lib/types';
 
 export default function Step1PickService() {
   const { slug = '' } = useParams();
-  const {
-    data: services,
-    error,
-    loading,
-  } = useApi<PublicService[]>(`/api/public/${slug}/services`);
+  const { data: services, error, loading } = useServices(slug);
 
   return (
     <BookingStep step={1} title="Choose a service">

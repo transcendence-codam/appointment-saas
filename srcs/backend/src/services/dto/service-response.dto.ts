@@ -1,4 +1,5 @@
 import { ApiProperty, PickType } from '@nestjs/swagger';
+import type { PublicService } from '@appointment-saas/shared';
 
 export class ServiceResponseDto {
   @ApiProperty({ format: 'uuid' }) id!: string;
@@ -10,9 +11,6 @@ export class ServiceResponseDto {
   @ApiProperty() createdAt!: Date;
 }
 
-export class PublicServiceResponseDto extends PickType(ServiceResponseDto, [
-  'id',
-  'name',
-  'durationMin',
-  'priceCents',
-] as const) {}
+export class PublicServiceResponseDto
+  extends PickType(ServiceResponseDto, ['id', 'name', 'durationMin', 'priceCents'] as const)
+  implements PublicService {}

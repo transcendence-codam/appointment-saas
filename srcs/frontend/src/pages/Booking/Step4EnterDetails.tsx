@@ -1,21 +1,17 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
-import {
-  ErrorCode,
-  type CreateAppointmentInput,
-  type CreateAppointmentResponse,
-} from '@appointment-saas/shared';
+import { ErrorCode, type CreateAppointmentInput } from '@appointment-saas/shared';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
-import { postJson, useApi } from '@/lib/api';
+import { ApiRequestError } from '@/lib/api';
+import { createBooking, useServiceStaff, useServices } from '@/lib/publicApi';
 import { formatDateTime, formatPrice } from '@/lib/format';
 import { BookingStep } from './BookingStep';
 import { bookingUrls } from './bookingUrls';
-import { ApiRequestError, type PublicService, type PublicStaff } from '@/lib/types';
 
 export default function Step4EnterDetails() {
   const { slug = '' } = useParams();
@@ -43,8 +39,8 @@ function DetailsForm({ slug, serviceId, staffId, startsAt }: DetailsFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<{ code?: string; message: string } | null>(null);
 
-  const { data: services } = useApi<PublicService[]>(`/api/public/${slug}/services`);
-  const { data: staff } = useApi<PublicStaff[]>(`/api/public/${slug}/services/${serviceId}/staff`);
+  const { data: services } = useServices(slug);
+  const { data: staff } = useServiceStaff(slug, serviceId);
   const service = services?.find((s) => s.id === serviceId);
   const staffMember = staff?.find((s) => s.id === staffId);
 
@@ -68,11 +64,9 @@ function DetailsForm({ slug, serviceId, staffId, startsAt }: DetailsFormProps) {
 
     setSubmitting(true);
     setError(null);
+
     try {
-      const booking = await postJson<CreateAppointmentResponse>(
-        `/api/public/${slug}/bookings`,
-        body,
-      );
+      const booking = await createBooking(slug, body);
       navigate(bookingUrls.confirmation(slug), { state: booking, replace: true });
     } catch (err) {
       setError(
@@ -80,6 +74,7 @@ function DetailsForm({ slug, serviceId, staffId, startsAt }: DetailsFormProps) {
           ? { code: err.code, message: err.message }
           : { message: 'Something went wrong, please try again' },
       );
+
       setSubmitting(false);
     }
   };

@@ -40,12 +40,12 @@ export function BookingStep({ step, title, back, children }: BookingStepProps) {
 
 type ListStatusProps = {
   loading: boolean;
-  error: string | null;
+  error: Error | null;
   isEmpty: boolean;
   emptyText: string;
 };
 
-// handle loading, error and empty states
+// handle loading, error and empty list
 export function ListStatus({ loading, error, isEmpty, emptyText }: ListStatusProps) {
   if (loading) {
     return (
@@ -60,7 +60,7 @@ export function ListStatus({ loading, error, isEmpty, emptyText }: ListStatusPro
   if (error) {
     return (
       <Alert variant="destructive">
-        <AlertDescription>{error}</AlertDescription>
+        <AlertDescription>{error.message}</AlertDescription>
       </Alert>
     );
   }

@@ -23,9 +23,11 @@ export default function Step5Confirmation() {
         <EmptyMedia variant="icon">
           <CalendarCheck />
         </EmptyMedia>
+
         <EmptyTitle>
           <h1>Booking confirmed</h1>
         </EmptyTitle>
+
         {booking && (
           <EmptyDescription>
             {formatDateTime(booking.startsAt)}
@@ -34,6 +36,7 @@ export default function Step5Confirmation() {
           </EmptyDescription>
         )}
       </EmptyHeader>
+
       <EmptyContent>
         <Button variant="outline" asChild>
           <Link to={bookingUrls.pickService(slug)}>Book another appointment</Link>

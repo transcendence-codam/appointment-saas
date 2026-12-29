@@ -1,10 +1,9 @@
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item';
-import { useApi } from '@/lib/api';
+import { useServiceStaff } from '@/lib/publicApi';
 import { BookingStep, ListStatus } from './BookingStep';
 import { bookingUrls } from './bookingUrls';
-import type { PublicStaff } from '@/lib/types';
 
 export default function Step2PickStaff() {
   const { slug = '' } = useParams();
@@ -19,11 +18,7 @@ export default function Step2PickStaff() {
 }
 
 function StaffList({ slug, serviceId }: { slug: string; serviceId: string }) {
-  const {
-    data: staff,
-    error,
-    loading,
-  } = useApi<PublicStaff[]>(`/api/public/${slug}/services/${serviceId}/staff`);
+  const { data: staff, error, loading } = useServiceStaff(slug, serviceId);
 
   return (
     <BookingStep
