@@ -133,7 +133,7 @@ export class AppointmentService {
       return await tx.appointment.create({ data });
     } catch (e) {
       if (pgErrorCode(e) === '23P01') {
-        throw new ApiException(HttpStatus.CONFLICT, ErrorCode.SLOT_TAKEN);
+        throw new ApiException(HttpStatus.CONFLICT, ErrorCode.SLOT_UNAVAILABLE);
       }
 
       throw e;
@@ -362,7 +362,7 @@ export class AppointmentService {
       }
     } catch (e) {
       if (pgErrorCode(e) === '23P01') {
-        throw new ApiException(HttpStatus.CONFLICT, ErrorCode.SLOT_TAKEN);
+        throw new ApiException(HttpStatus.CONFLICT, ErrorCode.SLOT_UNAVAILABLE);
       }
 
       throw e;

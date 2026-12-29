@@ -79,8 +79,7 @@ function DetailsForm({ slug, serviceId, staffId, startsAt }: DetailsFormProps) {
     }
   };
 
-  const slotNoLongerFree =
-    error?.code === ErrorCode.SLOT_TAKEN || error?.code === ErrorCode.SLOT_UNAVAILABLE;
+  const slotNoLongerFree = error?.code === ErrorCode.SLOT_UNAVAILABLE;
 
   return (
     <BookingStep step={4} title="Your details" back={{ to: pickTimeUrl, label: 'Back to times' }}>
@@ -124,7 +123,8 @@ function DetailsForm({ slug, serviceId, staffId, startsAt }: DetailsFormProps) {
           {error && (
             <Alert variant="destructive">
               <AlertDescription>
-                {error.message}{' '}
+                {error.message}
+                {' '}
                 {slotNoLongerFree && <Link to={pickTimeUrl}>Pick another time</Link>}
               </AlertDescription>
             </Alert>
